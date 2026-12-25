@@ -40,6 +40,8 @@ import { boardKRange } from './scripts/ks-board-pages.mjs';
 //   mxn/fit/index.html the fitter (see docs/mxn-fit.md) — the same engine asked
 //                      for a ring whose neighbouring arms are the same length,
 //                      for any m, n, k and hand, and then exported.
+//   send/index.html    where viewers of the videos send a picture of the lanyard they
+//                      want, at /send/. Emailed on by FormSubmit; see send/send.js.
 //
 // Base is set for GitHub Pages project-site hosting (ysetbon.github.io/Scoubidou3D/).
 // Override with `vite build --base=/` for root hosting.
@@ -84,6 +86,7 @@ export default defineConfig({
         mxnKs: page('mxn/ks/index.html'),
         mxnFit: page('mxn/fit/index.html'),
         foldlab: page('foldlab/index.html'),
+        send: page('send/index.html'),
         ...boards,
       },
     },
