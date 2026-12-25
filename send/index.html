@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send me your lanyard idea</title>
+<meta name="description" content="Paste a picture of the lanyard you want, say which colors and size, and get an offer by email.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="./send.css">
+</head>
+<body>
+<header class="top">
+  <div class="words">
+    <h1>Need help with your own project?</h1>
+    <p>Send me a picture of the lanyard you want. I'll look at it and email you an offer.</p>
+  </div>
+  <img src="/send/carpet.jpg" width="785" height="930" alt="A red carpet character balancing a blue and white lanyard on its head">
+</header>
+
+<main>
+  <p id="closed" class="notice" hidden>This page isn't open yet, so nothing can be sent. Please come back soon.</p>
+
+  <section id="done" hidden tabindex="-1">
+    <h2>Thank you, it's on its way</h2>
+    <p>I'll reply to the email address you gave.</p>
+    <p><a href="./">Send another one</a></p>
+  </section>
+
+  <!-- A plain form post, not fetch: it is the way FormSubmit documents for files,
+       and it lets FormSubmit show its own robot check. send.js sets the action. -->
+  <form id="form" method="POST" enctype="multipart/form-data">
+    <h2 id="pic-title">Your picture</h2>
+    <div id="drop">
+      <input type="file" id="files" accept="image/*" multiple aria-describedby="pic-help">
+      <label for="files" class="pick">Choose a picture</label>
+      <p id="pic-help">You can also paste one here or drop it. Up to 3 pictures.</p>
+      <button type="button" id="paste" hidden>Paste a copied picture</button>
+    </div>
+    <ul id="shots" aria-label="Pictures you added"></ul>
+    <p id="msg" role="status"></p>
+
+    <label for="wish">What would you like?</label>
+    <textarea id="wish" name="request" rows="4" maxlength="1500" required placeholder="Colors, size, what it is for"></textarea>
+
+    <label for="when">When do you need it? <span>(optional)</span></label>
+    <input id="when" name="needed_by" type="text" maxlength="80" autocomplete="off">
+
+    <label for="email">Email for my reply</label>
+    <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required aria-describedby="email-help">
+    <p id="email-help" class="help">Under 18? Ask a parent to send this with their email address.</p>
+
+    <input type="hidden" name="_subject" value="Lanyard request from the video">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="next">
+    <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" id="send">Send it to me</button>
+    <p class="help">Only I get your picture and email address. They are not shown on this site. They are sent through <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a>, which keeps the text for 30 days. Please don't send pictures of people.</p>
+  </form>
+</main>
+<script type="module" src="./send.js"></script>
+</body>
+</html>
